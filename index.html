@@ -1,0 +1,692 @@
+<!doctype html>
+<!-- LP "+100 Receitas de Refrigerante Natural de Kombucha" (slug kombucha, pasta funis/refri-kombucha). PT-BR, mobile primeiro, Meta Ads.
+     v2, 29/11/2026: refeita do zero pelo pedido do Heitor ("no low ticket a pessoa não precisa raciocinar muito: dizer direto o que é o produto").
+     Estrutura fixa da memória pagina-low-ticket-direto-ao-ponto.md: hero com o produto + mockup · pra você que · benefícios ·
+     "não é suco, é refrigerante" (5 trechos de vídeo) · o que você recebe (lista + carrossel das páginas) · 3 bônus · acesso imediato ·
+     2 planos · garantia · FAQ · barra fixa.
+     Mecânica (botões com UTMs, back redirect desligado, seletor pay.wiapy.com, pixel e UTMify que só ligam com ID real) veio do pergolados-madeira.
+     Imagens: Flow (Nano Banana Pro), projeto "Kombucha (landing)", em entregaveis/kombucha/landing/flow/. As páginas do carrossel são
+     AMOSTRAS geradas no padrão do guia: o entregável real ainda não existe.
+     Vídeos do processo: trechos de TikTok de terceiros (lista no README). Trocar por gravação própria antes de escalar. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     O QUE TROCAR ANTES DE SUBIR (tudo aqui em cima)
+       1. CHECKOUT -> window.CHECKOUT.basico (R$ 17,90) e window.CHECKOUT.completo (R$ 27,90).
+                      Enquanto não for https://..., o botão avisa em vez de ir.
+       2. PIXEL    -> window.PIXEL_META_ID   3. UTMIFY -> window.UTMIFY_ID (com TROCAR, não carregam)
+       4. SAÍDA    -> window.LINK_SAIDA = '/promo.html' (back redirect para a oferta de R$ 9,90)
+     ============================================================ -->
+<script>
+  window.PRECO = { basico: '17,90', completo: '27,90' };
+  window.CHECKOUT = {
+    basico:   'https://pay.wiapy.com/iUpYvucaxg',   // Wiapy, R$ 17,90
+    completo: 'https://pay.wiapy.com/hzwNR1VkoD'    // Wiapy, R$ 27,90
+  };
+  window.PIXEL_META_ID = 'TROCAR-PIXEL-META';
+  window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
+  window.LINK_SAIDA = '/promo.html';
+</script>
+
+<!-- Pixel da Meta: só liga quando o ID for real -->
+<script>
+  if (window.PIXEL_META_ID.indexOf('TROCAR') === -1) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_META_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<!-- UTMify: o pixel só liga com ID real; o repasse de UTMs liga sempre -->
+<script>
+  if (window.UTMIFY_ID.indexOf('TROCAR') === -1) {
+    window.pixelId = window.UTMIFY_ID;
+    var a = document.createElement('script'); a.async = true; a.defer = true;
+    a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
+  }
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>+100 Receitas de Refrigerante Natural de Kombucha · guia em PDF</title>
+<meta name="description" content="Guia em PDF com mais de 100 receitas de refrigerante caseiro de kombucha: Coca, guaraná, Fanta laranja e uva, Sprite e muito mais, com gás de verdade e feito em casa.">
+<meta name="theme-color" content="#00A6A6">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="+100 Receitas de Refrigerante Natural de Kombucha">
+<meta property="og:description" content="Refri caseiro com gás de verdade: Coca, guaraná, Fanta, Sprite e mais 100 sabores. Guia em PDF.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%2300A6A6%22/%3E%3Cpath d=%22M26 10h12v8c7 3 9 9 9 15v18a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V33c0-6 2-12 9-15z%22 fill=%22%23FF6B1A%22/%3E%3Ccircle cx=%2227%22 cy=%2240%22 r=%223%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2236%22 cy=%2232%22 r=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/lilita-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/nunito-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/mockup.webp" fetchpriority="high">
+
+<!-- back redirect + botões de compra -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    if (!window.LINK_SAIDA) return;
+    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+    history.pushState({}, '', location.href); history.pushState({}, '', location.href); history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () { if (window.__indoParaCheckout) return; setTimeout(function () { location.href = url; }, 1); });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO[el.getAttribute('data-preco')]; });
+    var q = new URLSearchParams(location.search);
+    var comUtm = function (link) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); return u.toString(); };
+    // botões de compra: data-plano="basico|completo"
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var link = window.CHECKOUT[a.getAttribute('data-plano')] || '';
+      var real = /^https?:/.test(link);
+      a.setAttribute('href', real ? comUtm(link) : '#planos');
+      a.addEventListener('click', function (e) {
+        if (!real) { e.preventDefault(); alert('Link de checkout ainda não configurado (window.CHECKOUT, no topo do index.html).'); return; }
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout');
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) { a.addEventListener('click', function () { window.__indoParaCheckout = true; }); });
+    // âncoras internas por scroll programático (não mexem no histórico)
+    document.querySelectorAll('.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#planos').slice(1));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+
+<style>
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lilita-latin.woff2) format("woff2")}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format("woff2")}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin.woff2) format("woff2")}
+
+/* ============================================================
+   IDENTIDADE "REFRI GELADO": a mesma paleta da capa do guia.
+   água-turquesa de fundo, turquesa forte, laranja de Fanta no botão, amarelo de limão, roxo de uva, tinta azul-marinho.
+   ============================================================ */
+:root{
+  --agua:#E3FAF6; --agua-2:#C9F2EC; --turq:#00A6A6; --turq-esc:#007C80; --mar:#0E2A35; --mar-2:#16404F;
+  --laranja:#FF6B1A; --laranja-esc:#E2540A; --amarelo:#FFD23F; --uva:#7B2CBF; --limao:#7CC242; --cola:#3B1A0C;
+  --branco:#FFFFFF; --cinza:#4E6670; --linha:#D3ECE8;
+  --raio:22px; --sombra:0 14px 34px rgba(14,42,53,.13);
+  --tit:'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --txt:'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --mao:'Caveat', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--txt);color:var(--mar);background:var(--agua);font-size:17px;line-height:1.5;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.estreito{max-width:760px}
+.centro{text-align:center}
+section{padding:58px 0;position:relative}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;letter-spacing:.005em}
+h2{font-size:clamp(30px,7.4vw,48px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:4px}
+.lead{font-size:clamp(17px,4.4vw,20px);color:var(--cinza);max-width:680px}
+.centro .lead{margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--turq-esc);background:#fff;border:2px solid var(--agua-2);border-radius:99px;padding:6px 14px 6px 8px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,124,128,.1)}
+.tag i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--turq);color:#fff;font-style:normal;font-size:13px}
+.mao{font-family:var(--mao);font-weight:700}
+
+/* ondas de líquido entre seções */
+.onda{display:block;width:100%;height:46px;margin-bottom:-1px}
+.onda.baixo{margin-top:-1px;margin-bottom:0}
+
+/* bolhas subindo (fundo) */
+.bolhas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bolhas span{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 45%,transparent 70%);animation:sobe linear infinite}
+@keyframes sobe{0%{transform:translate(0,0)}50%{transform:translate(12px,-55vh)}100%{transform:translate(-6px,-120vh)}}
+
+/* botões */
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--tit);font-size:22px;letter-spacing:.02em;
+  background:linear-gradient(180deg,#FF8B45 0%,var(--laranja) 50%,var(--laranja-esc) 100%);color:#fff;text-decoration:none;border-radius:18px;
+  padding:16px 26px 15px;box-shadow:0 6px 0 #B8430A,0 16px 30px rgba(226,84,10,.32);transition:transform .12s, box-shadow .12s;text-align:center;line-height:1.05;position:relative;overflow:hidden}
+.btn small{font-family:var(--txt);font-weight:800;font-size:13.5px;letter-spacing:0;opacity:.95;margin-top:5px}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B8430A,0 6px 14px rgba(226,84,10,.3)}
+.btn.full{width:100%}
+.btn.sec{background:#fff;color:var(--mar);box-shadow:0 5px 0 #B9DCD6,0 10px 22px rgba(14,42,53,.08);border:2px solid var(--agua-2)}
+.btn.sec::after{display:none}
+.selos{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--cinza)}
+
+/* ============ FAIXA ============ */
+.faixa{background:var(--mar);color:#fff;text-align:center;font-size:13.5px;font-weight:800;padding:9px 12px;letter-spacing:.02em}
+.faixa b{color:var(--amarelo)}
+
+/* ============ HERO ============ */
+.hero{background:radial-gradient(90% 60% at 80% 10%,#fff 0%,transparent 60%),linear-gradient(180deg,#BFF0EA 0%,var(--agua) 100%);padding:28px 0 26px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero .grid{display:grid;gap:18px;align-items:center}
+.hero h1{font-size:clamp(38px,10.4vw,68px);color:var(--mar);margin:2px 0 12px}
+.hero h1 .n{color:var(--laranja);display:inline-block;transform:rotate(-3deg);text-shadow:3px 3px 0 #fff}
+.hero h1 .k{display:block;font-family:var(--mao);font-weight:700;color:var(--turq-esc);font-size:.92em;line-height:.9;margin-top:4px}
+.hero .sub{font-size:clamp(17px,4.5vw,20px);color:#2F4C57;max-width:560px}
+.hero .sub b{color:var(--mar)}
+.mock{position:relative;margin:4px -8px 0}
+.mock img{width:100%;height:auto;border-radius:26px;box-shadow:0 26px 50px rgba(0,124,128,.25)}
+.mock .selo-gas{position:absolute;right:-2px;top:-10px;width:96px;height:96px;border-radius:50%;background:var(--amarelo);color:var(--mar);display:grid;place-items:center;text-align:center;
+  font:400 17px/1 var(--tit);transform:rotate(10deg);box-shadow:0 8px 18px rgba(0,0,0,.18);border:4px dashed #fff;padding:8px}
+.checks{list-style:none;display:grid;gap:8px;margin:18px 0 18px}
+.checks li{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16.5px}
+.tampinha{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--turq);color:#fff;display:grid;place-items:center;font:400 15px var(--tit);
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--turq);position:relative}
+.cta-hero{max-width:460px}
+@media (min-width:900px){
+  .hero{padding:52px 0 40px}
+  .hero .grid{grid-template-columns:1fr 1.05fr;grid-template-areas:"t1 mk" "t2 mk";column-gap:44px;row-gap:0;align-items:start}
+  .hero .t1{grid-area:t1;align-self:end}.hero .t2{grid-area:t2}.hero .mock{grid-area:mk;align-self:center;margin:0}
+}
+
+/* ============ PRA VOCÊ QUE ============ */
+.pravoce{background:#fff}
+.lista-pv{display:grid;gap:12px;margin-top:26px}
+@media (min-width:820px){.lista-pv{grid-template-columns:repeat(2,1fr)}}
+.pv{display:flex;gap:14px;align-items:flex-start;background:var(--agua);border-radius:18px;padding:16px 16px 15px;border:2px solid transparent;transition:border-color .2s}
+.pv:hover{border-color:var(--agua-2)}
+.pv .e{flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 10px rgba(0,124,128,.12)}
+.pv p{font-size:16.5px;line-height:1.4}
+.pv p b{font-weight:900}
+.pv .q{display:block;font-family:var(--mao);font-size:20px;color:var(--turq-esc);margin-top:3px;line-height:1.1}
+
+/* ============ BENEFÍCIOS ============ */
+.beneficios{background:var(--turq);color:#fff;overflow:hidden}
+.beneficios h2{color:#fff}
+.beneficios .lead{color:#DDFBF7}
+.ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px;position:relative;z-index:2}
+@media (min-width:820px){.ben-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.ben{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:16px 14px;backdrop-filter:blur(2px)}
+.ben .e{font-size:30px;line-height:1;margin-bottom:8px}
+.ben h3{font-size:20px;color:#fff;margin-bottom:3px}
+.ben p{font-size:14.5px;color:#E6FCF9;line-height:1.35}
+
+/* ============ NÃO É SUCO ============ */
+.naosuco{background:var(--mar);color:#fff;overflow:hidden}
+.naosuco h2{color:#fff}
+.naosuco h2 s{color:#8FB3BD;text-decoration-thickness:4px;text-decoration-color:var(--laranja)}
+.naosuco h2 em{font-style:normal;color:var(--amarelo)}
+.passos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 18px 10px;margin:0 -18px;scrollbar-width:none;position:relative;z-index:2}
+.passos::-webkit-scrollbar{display:none}
+.passo{flex:0 0 62%;max-width:240px;scroll-snap-align:center;position:relative}
+@media (min-width:900px){.passos{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:30px 0 10px}.passo{max-width:none}}
+.passo .vid{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#163845;box-shadow:0 12px 26px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.12)}
+.passo video{width:100%;height:100%;object-fit:cover}
+.passo .n{position:absolute;left:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;font:400 19px var(--tit);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.passo p{font-weight:800;font-size:15.5px;margin-top:10px;line-height:1.3;color:#E9F8F6}
+.dica-arrasta{font-size:13px;color:#8FB3BD;text-align:center;margin-top:4px}
+@media (min-width:900px){.dica-arrasta{display:none}}
+.segredo{position:relative;z-index:2;margin:26px auto 0;max-width:760px;background:linear-gradient(135deg,#123B49,#0F3240);border:2px dashed rgba(255,210,63,.55);border-radius:22px;padding:20px 20px 18px;display:flex;gap:16px;align-items:flex-start}
+.segredo .ic{flex:0 0 54px;width:54px;height:54px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;font-size:28px}
+.segredo h3{color:var(--amarelo);font-size:24px}
+.segredo p{color:#D9EEF0;font-size:16px}
+.creditos{font-size:11.5px;color:#6F929C;text-align:center;margin-top:14px;position:relative;z-index:2}
+
+/* ============ O QUE VOCÊ RECEBE ============ */
+.recebe{background:var(--agua)}
+.recebe-grid{display:grid;gap:26px;align-items:start;margin-top:22px}
+@media (min-width:900px){.recebe-grid{grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}}
+.lista-recebe{list-style:none;background:#fff;border-radius:var(--raio);padding:8px 18px;box-shadow:var(--sombra)}
+.lista-recebe li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:2px dashed var(--linha);font-size:16.5px;line-height:1.4}
+.lista-recebe li:last-child{border-bottom:0}
+.lista-recebe b{font-weight:900}
+.lista-recebe .tampinha{margin-top:1px}
+/* carrossel das páginas */
+.carrossel{position:relative}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.pagina{flex:0 0 78%;max-width:330px;scroll-snap-align:center;cursor:zoom-in;border:0;background:none;padding:0}
+.pagina img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 14px 28px rgba(14,42,53,.2);border:5px solid #fff}
+.c-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:4px}
+.c-nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--agua-2);background:#fff;color:var(--mar);font:400 22px var(--tit);cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.c-dots{display:flex;gap:6px}
+.c-dots i{width:8px;height:8px;border-radius:99px;background:#B6DDD7;transition:all .25s}
+.c-dots i.on{width:22px;background:var(--turq)}
+.amostra{text-align:center;font-size:13px;color:var(--cinza);margin-top:8px}
+.selo-pag{position:absolute;left:-6px;top:-14px;z-index:3;background:var(--uva);color:#fff;font:400 15px var(--tit);padding:7px 13px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(123,44,191,.3)}
+
+/* ============ BÔNUS ============ */
+.bonus{background:#fff}
+.bon-grid{display:grid;gap:16px;margin-top:26px}
+@media (min-width:820px){.bon-grid{grid-template-columns:repeat(3,1fr)}}
+.bon{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;background:var(--agua);border-radius:var(--raio);padding:14px;position:relative}
+@media (min-width:820px){.bon{grid-template-columns:1fr;text-align:center;padding:18px 18px 20px}.bon img{margin:0 auto;max-width:200px}}
+.bon img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 10px 20px rgba(14,42,53,.2);transform:rotate(-2deg)}
+.bon .fita{display:inline-block;background:var(--uva);color:#fff;font:400 13px var(--tit);letter-spacing:.05em;padding:4px 10px;border-radius:8px;margin-bottom:6px}
+.bon h3{font-size:21px}
+.bon p{font-size:15px;color:var(--cinza);line-height:1.35}
+.bon .valor{display:inline-block;margin-top:6px;font-weight:900;font-size:13px;color:var(--turq-esc);background:#fff;border-radius:99px;padding:3px 10px}
+
+/* ============ ACESSO IMEDIATO ============ */
+.acesso{background:var(--amarelo);padding:20px 0}
+.acesso .linha{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font:400 clamp(18px,4.6vw,24px) var(--tit);color:var(--mar)}
+.acesso .linha span{display:inline-flex;align-items:center;gap:8px}
+
+/* ============ PLANOS ============ */
+.planos{background:linear-gradient(180deg,var(--agua) 0%,#BFF0EA 100%);overflow:hidden}
+.planos-grid{display:grid;gap:22px;margin-top:30px;align-items:start;position:relative;z-index:2}
+@media (min-width:860px){.planos-grid{grid-template-columns:1fr 1.12fr}}
+.plano{background:#fff;border-radius:26px;padding:26px 22px 22px;box-shadow:var(--sombra);position:relative;border:2px solid var(--linha)}
+.plano.top{border:3px solid var(--laranja);box-shadow:0 24px 50px rgba(226,84,10,.2);padding-top:34px}
+.plano .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font:400 16px var(--tit);letter-spacing:.04em;padding:7px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 14px rgba(226,84,10,.35)}
+.plano .nome{font:400 25px var(--tit);color:var(--turq-esc)}
+.plano .desc{font-size:14.5px;color:var(--cinza);margin-bottom:6px}
+.plano .preco{font-family:var(--tit);font-size:62px;line-height:1;color:var(--mar);margin:8px 0 2px}
+.plano .preco small{font-size:26px;vertical-align:top;margin-right:3px;color:var(--cinza)}
+.plano .unico{font-size:13.5px;color:var(--cinza);margin-bottom:14px;font-weight:700}
+.plano ul{list-style:none;margin:0 0 18px}
+.plano li{display:flex;gap:10px;padding:7px 0;font-size:15.5px;align-items:flex-start;line-height:1.35}
+.plano li .ok{flex:0 0 22px;height:22px;border-radius:50%;background:var(--limao);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.plano li .no{flex:0 0 22px;height:22px;border-radius:50%;background:#E6EEF0;color:#9AB0B6;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.plano li.fora{color:#9AB0B6;text-decoration:line-through}
+.plano li.bb .ok{background:var(--uva)}
+.pilha{display:flex;justify-content:center;margin:2px 0 8px;height:118px}
+.pilha img{height:112px;width:auto;border-radius:6px;box-shadow:0 8px 16px rgba(14,42,53,.22);border:3px solid #fff}
+.pilha img+img{margin-left:-34px}
+.pilha img:nth-child(1){transform:rotate(-8deg) translateY(6px)}.pilha img:nth-child(2){transform:rotate(-2deg);z-index:2}.pilha img:nth-child(3){transform:rotate(4deg) translateY(2px);z-index:3}.pilha img:nth-child(4){transform:rotate(9deg) translateY(8px);z-index:4}
+.aviso-baixo{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px;font-weight:700}
+
+/* ============ GARANTIA ============ */
+.garantia{background:#fff}
+.gar-box{display:grid;gap:18px;align-items:center;background:var(--agua);border-radius:var(--raio);padding:24px 22px}
+@media (min-width:720px){.gar-box{grid-template-columns:auto 1fr;padding:30px}}
+.selo-g{width:132px;height:132px;border-radius:50%;margin:0 auto;display:grid;place-items:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#2BC6C6,var(--turq) 55%,var(--turq-esc));box-shadow:0 0 0 7px #fff,0 0 0 10px var(--turq),0 14px 26px rgba(0,124,128,.3)}
+.selo-g b{display:block;font:400 50px/1 var(--tit)}
+.selo-g span{font:400 15px/1.05 var(--tit)}
+.gar-box h2{font-size:clamp(26px,6vw,36px)}
+
+/* ============ FAQ ============ */
+.faq{background:var(--agua)}
+.faq details{background:#fff;border-radius:16px;margin:10px 0;box-shadow:0 3px 10px rgba(14,42,53,.06);overflow:hidden;border:2px solid transparent}
+.faq details[open]{border-color:var(--agua-2)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 18px;font-weight:900;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--turq);color:#fff;display:grid;place-items:center;font:400 20px/1 var(--tit)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px;color:#3A5661;font-size:16px}
+
+/* ============ FINAL / RODAPÉ ============ */
+.final{background:var(--turq);color:#fff;text-align:center;overflow:hidden}
+.final h2{color:#fff;position:relative;z-index:2}
+.final .wrap{position:relative;z-index:2}
+.final .mini-mock{max-width:320px;margin:6px auto 20px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+footer{background:var(--mar);color:#9FBAC2;font-size:12.5px;text-align:center;padding:26px 18px 100px;display:grid;gap:6px}
+footer b{color:#fff}
+
+/* barra fixa */
+.barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,42,53,.97);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s;box-shadow:0 -8px 24px rgba(0,0,0,.2)}
+.barra-fixa.on{transform:translateY(0)}
+.barra-fixa .pf{font-size:12.5px;line-height:1.15;color:#BFE3E0;font-weight:700}
+.barra-fixa .pf b{display:block;font:400 23px var(--tit);color:#fff}
+.barra-fixa .btn{font-size:18px;padding:12px 18px;border-radius:14px;flex-direction:row}
+@media (min-width:900px){.barra-fixa{display:none}}
+
+/* zoom das páginas */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(8,26,33,.92);display:none;align-items:center;justify-content:center;padding:18px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;width:auto;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:12px;right:12px;background:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:900;cursor:pointer}
+
+/* entrada suave */
+.surge{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.surge.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.surge{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa">🧊 Guia em PDF · acesso na hora · a partir de <b>R$ <span data-preco="basico">17,90</span></b></div>
+
+<main>
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="bolhas" aria-hidden="true">
+    <span style="left:4%;width:18px;height:18px;animation-duration:13s"></span><span style="left:14%;width:9px;height:9px;animation-duration:9s;animation-delay:3s"></span>
+    <span style="left:27%;width:14px;height:14px;animation-duration:15s;animation-delay:1s"></span><span style="left:48%;width:8px;height:8px;animation-duration:10s;animation-delay:5s"></span>
+    <span style="left:63%;width:22px;height:22px;animation-duration:17s;animation-delay:2s"></span><span style="left:78%;width:11px;height:11px;animation-duration:11s;animation-delay:6s"></span>
+    <span style="left:91%;width:16px;height:16px;animation-duration:14s;animation-delay:4s"></span>
+  </div>
+  <div class="wrap grid">
+    <div class="txt t1">
+      <span class="tag"><i>🫧</i>Refrigerante caseiro com gás de verdade</span>
+      <h1><span class="n">+100</span> Receitas de Refrigerante Natural <span class="k">de Kombucha</span></h1>
+      <p class="sub">Guia em PDF com mais de 100 receitas de refri caseiro, <b>de limão, laranja, uva, guaraná, abacaxi</b> e muito mais, cada uma numa página, com as medidas certas e o gás que vem da própria kombucha.</p>
+    </div>
+    <div class="mock">
+      <img src="img/mockup.webp" width="1024" height="1024" alt="O guia +100 Receitas de Refrigerante Natural de Kombucha no tablet e no celular, com garrafas de refri caseiro coloridas">
+      <div class="selo-gas">gás de verdade</div>
+    </div>
+    <div class="txt t2">
+      <ul class="checks">
+        <li><span class="tampinha">✓</span>Mais de 100 sabores, um por página</li>
+        <li><span class="tampinha">✓</span>Gás natural, sem máquina e sem água com gás</li>
+        <li><span class="tampinha">✓</span>Menos de R$ 1 o litro, sem o xarope da lata</li>
+        <li><span class="tampinha">★</span>No completo: Coca, Fanta e Sprite caseiras</li>
+      </ul>
+      <div class="cta-hero">
+        <a href="#planos" class="btn full ir-ancora">QUERO AS +100 RECEITAS<small>a partir de R$ <span data-preco="basico">17,90</span> · acesso na hora</small></a>
+        <div class="selos"><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span><span>📱 Abre no celular</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PRA VOCÊ QUE ============ -->
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--agua)"><path d="M0 26c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v20H0z" fill="#fff"/></svg>
+<section class="pravoce">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag"><i>👋</i>Esse guia é</span>
+      <h2>Pra você que…</h2>
+    </div>
+    <div class="lista-pv">
+      <div class="pv surge"><div class="e">🥤</div><p><b>Toma refri todo dia</b> e não abre mão do copo gelado no almoço.<span class="q">"só sei comer bebendo"</span></p></div>
+      <div class="pv surge"><div class="e">😖</div><p><b>Já tentou largar</b>, foi pro zero e achou o gosto de remédio.<span class="q">"Coca zero: sabor de remédio!"</span></p></div>
+      <div class="pv surge"><div class="e">🍾</div><p><b>Gosta de kombucha</b>, mas paga R$ 12 numa garrafinha de mercado.<span class="q">"preciso aprender como é que faz"</span></p></div>
+      <div class="pv surge"><div class="e">🍋</div><p><b>Quer algo mais natural</b>: saber que no copo tem fruta, chá e gás, e não xarope e corante.</p></div>
+      <div class="pv surge"><div class="e">👧</div><p><b>Tem filho que só quer refri</b> e prefere servir um que você mesma fez, com o doce que você decide.</p></div>
+      <div class="pv surge"><div class="e">🛒</div><p><b>Carrega o fardo toda semana</b> e já pagou o dobro no delivery só pra ter refri em casa.</p></div>
+      <div class="pv surge"><div class="e">🎄</div><p><b>Quer uma bebida diferente</b> pro almoço de domingo, pro verão e pra mesa de fim de ano.</p></div>
+      <div class="pv surge"><div class="e">👵</div><p><b>Lembra do refri que a vó fazia</b> e quer ter esse sabor de volta na sua cozinha.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BENEFÍCIOS ============ -->
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0 20c160 22 320 22 480 0s320-22 480 0 320 22 480 0v26H0z" fill="#00A6A6"/></svg>
+<section class="beneficios">
+  <div class="bolhas" aria-hidden="true">
+    <span style="left:8%;width:14px;height:14px;animation-duration:12s"></span><span style="left:30%;width:9px;height:9px;animation-duration:9s;animation-delay:2s"></span>
+    <span style="left:55%;width:18px;height:18px;animation-duration:14s;animation-delay:4s"></span><span style="left:85%;width:11px;height:11px;animation-duration:10s;animation-delay:1s"></span>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="centro surge">
+      <h2>O refri da sua casa,<br>feito na sua cozinha</h2>
+    </div>
+    <div class="ben-grid">
+      <div class="ben surge"><div class="e">🫧</div><h3>Gás de verdade</h3><p>Chia ao abrir e espuma no copo. Nada de "suco com nome de refri".</p></div>
+      <div class="ben surge"><div class="e">💰</div><h3>Menos de R$ 1 o litro</h3><p>Chá, açúcar, água e a fruta da estação. Sem xarope de fábrica.</p></div>
+      <div class="ben surge"><div class="e">🍬</div><h3>Você decide o doce</h3><p>Sem adoçante, e a fermentação ainda come parte do açúcar.</p></div>
+      <div class="ben surge"><div class="e">🏷️</div><h3>+100 sabores</h3><p>Limão, laranja, uva, guaraná… e, no completo, Coca, Fanta e Sprite.</p></div>
+      <div class="ben surge"><div class="e">📄</div><h3>1 receita, 1 página</h3><p>Ingredientes, modo de fazer e dica. Dá pra seguir sem pensar.</p></div>
+      <div class="ben surge"><div class="e">📱</div><h3>Na mão na hora</h3><p>PDF no celular logo depois da compra, e dá pra imprimir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. NÃO É SUCO, É REFRIGERANTE ============ -->
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:#00A6A6"><path d="M0 26c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v20H0z" fill="#0E2A35"/></svg>
+<section class="naosuco" id="gas">
+  <div class="bolhas" aria-hidden="true">
+    <span style="left:5%;width:12px;height:12px;animation-duration:11s;border-color:rgba(255,255,255,.25)"></span><span style="left:40%;width:8px;height:8px;animation-duration:9s;animation-delay:3s;border-color:rgba(255,255,255,.25)"></span>
+    <span style="left:72%;width:16px;height:16px;animation-duration:13s;animation-delay:1s;border-color:rgba(255,255,255,.25)"></span>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="centro surge">
+      <h2>Não é mais um <s>suco</s>.<br><em>É refrigerante.</em></h2>
+      <p class="lead" style="color:#BFD9DE">O gás nasce dentro da garrafa. Olha só:</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="vid"><video src="img/processo/1-sabor.mp4" poster="img/processo/1-sabor.jpg" muted loop playsinline preload="none" aria-label="Colocando o suco de fruta na garrafa"></video><span class="n">1</span></div><p>O sabor vai na garrafa</p></div>
+      <div class="passo"><div class="vid"><video src="img/processo/2-aperta.mp4" poster="img/processo/2-aperta.jpg" muted loop playsinline preload="none" aria-label="Apertando a garrafa pet dura de gás"></video><span class="n">2</span></div><p>2 dias depois, a garrafa fica dura</p></div>
+      <div class="passo"><div class="vid"><video src="img/processo/3-geladeira.mp4" poster="img/processo/3-geladeira.jpg" muted loop playsinline preload="none" aria-label="Guardando na geladeira"></video><span class="n">3</span></div><p>Vai pra geladeira</p></div>
+      <div class="passo"><div class="vid"><video src="img/processo/4-abre.mp4" poster="img/processo/4-abre.jpg" muted loop playsinline preload="none" aria-label="Abrindo a garrafa cheia de gás"></video><span class="n">4</span></div><p>Abre e o gás sobe</p></div>
+      <div class="passo"><div class="vid"><video src="img/processo/5-copo.mp4" poster="img/processo/5-copo.jpg" muted loop playsinline preload="none" aria-label="Servindo no copo, espumando"></video><span class="n">5</span></div><p>No copo, espumando</p></div>
+    </div>
+    <p class="dica-arrasta">arraste para o lado ➜</p>
+    <div class="segredo surge">
+      <div class="ic">🔑</div>
+      <div>
+        <h3>O segredo tem nome: kombucha</h3>
+        <p>Você faz a base 1 vez por semana: chá, açúcar e a kombucha. Na garrafa fechada com a fruta, o fermento come o açúcar e solta o gás sozinho. Sem máquina e sem água com gás.</p>
+      </div>
+    </div>
+    <p class="creditos">Trechos ilustrativos de vídeos públicos de refri caseiro.</p>
+  </div>
+</section>
+
+<!-- ============ 5. O QUE VOCÊ RECEBE ============ -->
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:#0E2A35"><path d="M0 20c160 22 320 22 480 0s320-22 480 0 320 22 480 0v26H0z" fill="#E3FAF6"/></svg>
+<section class="recebe" id="recebe">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag"><i>📦</i>O que você recebe</span>
+      <h2>Tudo pronto pra fazer<br>o primeiro refri</h2>
+    </div>
+    <div class="recebe-grid">
+      <ul class="lista-recebe surge">
+        <li><span class="tampinha">✓</span><span><b>+100 receitas de refrigerante natural</b>, uma por página</span></li>
+        <li><span class="tampinha">✓</span><span><b>A base de kombucha</b> que você faz 1 vez por semana e que vira todos os sabores</span></li>
+        <li><span class="tampinha">✓</span><span><b>Sabores pra todo gosto:</b> cítricos, de frutas vermelhas, tropicais, de especiarias e os da vó</span></li>
+        <li><span class="tampinha">✓</span><span><b>Medida certa e dias certos</b> em cada receita, e o sinal de quando gelar</span></li>
+        <li><span class="tampinha">✓</span><span><b>O que fazer se não pegou gás</b> ou se passou do ponto</span></li>
+        <li><span class="tampinha">✓</span><span><b>PDF</b> pra abrir no celular ou imprimir e prender na geladeira</span></li>
+      </ul>
+      <div class="carrossel surge">
+        <span class="selo-pag">Veja por dentro</span>
+        <div class="trilho" id="trilho">
+          <button class="pagina" type="button" data-zoom="img/paginas/p1.webp"><img src="img/paginas/p1.webp" width="896" height="1200" alt="Página da receita Coca-Cola caseira" loading="lazy"></button>
+          <button class="pagina" type="button" data-zoom="img/paginas/p2.webp"><img src="img/paginas/p2.webp" width="896" height="1200" alt="Página da receita Fanta laranja caseira" loading="lazy"></button>
+          <button class="pagina" type="button" data-zoom="img/paginas/p3.webp"><img src="img/paginas/p3.webp" width="896" height="1200" alt="Página da receita Sprite de limão caseira" loading="lazy"></button>
+          <button class="pagina" type="button" data-zoom="img/paginas/p4.webp"><img src="img/paginas/p4.webp" width="896" height="1200" alt="Página da receita Guaraná caseiro" loading="lazy"></button>
+          <button class="pagina" type="button" data-zoom="img/paginas/p5.webp"><img src="img/paginas/p5.webp" width="896" height="1200" alt="Página da receita Abacaxi com hortelã" loading="lazy"></button>
+          <button class="pagina" type="button" data-zoom="img/paginas/p6.webp"><img src="img/paginas/p6.webp" width="896" height="1200" alt="Página da receita Fanta uva caseira" loading="lazy"></button>
+        </div>
+        <div class="c-nav"><button type="button" id="c-ant" aria-label="Página anterior">‹</button><div class="c-dots" id="c-dots"></div><button type="button" id="c-prox" aria-label="Próxima página">›</button></div>
+        <p class="amostra">Páginas do guia e do bônus Clones · toque para ampliar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. BÔNUS ============ -->
+<svg class="onda" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:#E3FAF6"><path d="M0 26c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v20H0z" fill="#fff"/></svg>
+<section class="bonus" id="bonus">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag"><i>🎁</i>No plano completo</span>
+      <h2>3 bônus que vêm junto</h2>
+    </div>
+    <div class="bon-grid">
+      <div class="bon surge">
+        <img src="img/bonus/b1.webp" width="896" height="1200" alt="Capa do bônus Clones dos refris mais vendidos" loading="lazy">
+        <div><span class="fita">BÔNUS 1</span><h3>Clones dos refris mais vendidos</h3><p>Coca-Cola, Guaraná, Fanta Laranja, Fanta Uva e Sprite caseiras, com o passo a passo de cada uma.</p></div>
+      </div>
+      <div class="bon surge">
+        <img src="img/bonus/b2.webp" width="896" height="1200" alt="Capa do bônus Refri Instantâneo" loading="lazy">
+        <div><span class="fita">BÔNUS 2</span><h3>Refri Instantâneo</h3><p>Pra hoje, sem esperar 3 dias: xaropes de fruta pra misturar na água com gás. Não fermenta.</p></div>
+      </div>
+      <div class="bon surge">
+        <img src="img/bonus/b3.webp" width="896" height="1200" alt="Capa do bônus Base do Zero" loading="lazy">
+        <div><span class="fita">BÔNUS 3</span><h3>Base do Zero</h3><p>Sua kombucha começando com 1 garrafinha de mercado, sem precisar ganhar de ninguém.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ACESSO IMEDIATO ============ -->
+<div class="acesso">
+  <div class="wrap linha"><span>⚡ Acesso imediato</span><span>📩 Chega no seu e-mail</span><span>📱 Abre no celular</span></div>
+</div>
+
+<!-- ============ 8. PLANOS ============ -->
+<section class="planos" id="planos">
+  <div class="bolhas" aria-hidden="true">
+    <span style="left:6%;width:16px;height:16px;animation-duration:13s"></span><span style="left:35%;width:9px;height:9px;animation-duration:10s;animation-delay:2s"></span>
+    <span style="left:66%;width:20px;height:20px;animation-duration:15s;animation-delay:5s"></span><span style="left:90%;width:12px;height:12px;animation-duration:11s;animation-delay:1s"></span>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="centro surge">
+      <span class="tag"><i>🧾</i>Escolha o seu</span>
+      <h2>Pagamento único,<br>sem mensalidade</h2>
+    </div>
+    <div class="planos-grid">
+      <!-- BÁSICO R$ 17,90 -->
+      <div class="plano surge">
+        <div class="nome">Básico</div>
+        <p class="desc">Só as receitas.</p>
+        <div class="preco"><small>R$</small><span data-preco="basico">17,90</span></div>
+        <p class="unico">pagamento único</p>
+        <ul>
+          <li><span class="ok">✓</span>+100 receitas de refrigerante natural</li>
+          <li><span class="ok">✓</span>A base de kombucha de 1 vez por semana</li>
+          <li><span class="ok">✓</span>PDF no celular e pra imprimir</li>
+          <li class="fora"><span class="no">✕</span>Bônus 1: Clones dos refris mais vendidos</li>
+          <li class="fora"><span class="no">✕</span>Bônus 2: Refri Instantâneo</li>
+          <li class="fora"><span class="no">✕</span>Bônus 3: Base do Zero</li>
+        </ul>
+        <a href="#planos" class="btn sec full ir-checkout" data-plano="basico">QUERO SÓ AS RECEITAS</a>
+        <p class="aviso-baixo">↓ o completo leva os 3 bônus por mais R$ 10</p>
+      </div>
+      <!-- COMPLETO R$ 27,90 -->
+      <div class="plano top surge">
+        <span class="fita">⭐ Recomendado</span>
+        <div class="pilha" aria-hidden="true">
+          <img src="img/capa.webp" alt=""><img src="img/bonus/b1.webp" alt=""><img src="img/bonus/b2.webp" alt=""><img src="img/bonus/b3.webp" alt="">
+        </div>
+        <div class="nome">Completo</div>
+        <p class="desc">As receitas + os 3 bônus.</p>
+        <div class="preco"><small>R$</small><span data-preco="completo">27,90</span></div>
+        <p class="unico">pagamento único</p>
+        <ul>
+          <li><span class="ok">✓</span>+100 receitas de refrigerante natural</li>
+          <li><span class="ok">✓</span>A base de kombucha de 1 vez por semana</li>
+          <li><span class="ok">✓</span>PDF no celular e pra imprimir</li>
+          <li class="bb"><span class="ok">🎁</span><span><b>Bônus 1:</b> Clones dos refris mais vendidos</span></li>
+          <li class="bb"><span class="ok">🎁</span><span><b>Bônus 2:</b> Refri Instantâneo</span></li>
+          <li class="bb"><span class="ok">🎁</span><span><b>Bônus 3:</b> Base do Zero</span></li>
+        </ul>
+        <a href="#planos" class="btn full ir-checkout" data-plano="completo">QUERO O COMPLETO<small>receitas + 3 bônus</small></a>
+        <div class="selos"><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span><span>⚡ Acesso na hora</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. GARANTIA ============ -->
+<section class="garantia">
+  <div class="wrap estreito">
+    <div class="gar-box surge">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Não gostou? O dinheiro volta.</h2>
+        <p>Você tem 7 dias pra abrir o guia e fazer o primeiro refri. Se não for pra você, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section class="faq">
+  <div class="wrap estreito">
+    <div class="centro"><span class="tag"><i>💬</i>Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Fica com gás mesmo sem água com gás?</summary><p>Fica. A garrafa fechada com a fruta passa 2 a 3 dias fora da geladeira e o próprio fermento da kombucha faz o gás. A garrafa pet fica dura: é a hora de gelar.</p></details>
+    <details><summary>Fica igual à Coca e à Fanta?</summary><p>Fica parecido o bastante pra família pedir de novo, com gás e doce na medida. Igualzinho, só a fábrica faz.</p></details>
+    <details><summary>Tem algum teor alcoólico?</summary><p>Tem um traço, como todo refri que fermenta. Sobe com calor e com dias a mais fora da geladeira, então cada receita diz os dias certos. Grávida, criança pequena ou quem não pode nada de álcool: fale com o médico e use o Refri Instantâneo (bônus 2), que não fermenta.</p></details>
+    <details><summary>Onde consigo a kombucha pra começar?</summary><p>No mercado. O bônus Base do Zero mostra como começar com uma garrafinha de kombucha natural, sem precisar ganhar de ninguém.</p></details>
+    <details><summary>Demora muito?</summary><p>A base você faz 1 vez por semana, com o trabalho de fazer um chá. Depois é só engarrafar com a fruta e esperar 2 ou 3 dias. Pra hoje mesmo, tem o Refri Instantâneo.</p></details>
+    <details><summary>Pode fazer sem açúcar ou com adoçante?</summary><p>Sem açúcar não dá gás, porque ele é a comida do fermento. Mas boa parte é consumida na fermentação. Se quiser mais doce, o adoçante pode entrar no copo, na hora de servir.</p></details>
+    <details><summary>Diabético pode?</summary><p>Sempre sobra um pouco de açúcar, então converse com o seu médico antes.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. É um PDF que abre no celular e dá pra imprimir.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="bolhas" aria-hidden="true">
+    <span style="left:10%;width:14px;height:14px;animation-duration:12s"></span><span style="left:50%;width:10px;height:10px;animation-duration:9s;animation-delay:3s"></span><span style="left:84%;width:18px;height:18px;animation-duration:14s;animation-delay:1s"></span>
+  </div>
+  <div class="wrap estreito">
+    <h2>Seu próximo refri<br>sai da sua cozinha</h2>
+    <img class="mini-mock" src="img/capa.webp" width="896" height="1200" alt="Capa do guia +100 Receitas de Refrigerante Natural de Kombucha" loading="lazy">
+    <a href="#planos" class="btn ir-ancora" style="max-width:440px;margin:0 auto">QUERO AS +100 RECEITAS<small>a partir de R$ <span data-preco="basico">17,90</span></small></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>+100 Receitas de Refrigerante Natural de Kombucha</b></div>
+  <div>Produto digital (PDF), entregue por e-mail.</div>
+  <div>Bebida fermentada caseira: contém traço de álcool. Não substitui orientação médica ou nutricional.</div>
+  <div>Coca-Cola, Fanta, Guaraná e Sprite são marcas de seus donos, citadas só como referência de sabor. Este produto não tem ligação com elas.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div>© 2026. Todos os direitos reservados.</div>
+</footer>
+
+<div class="barra-fixa" id="barra-fixa">
+  <div class="pf">+100 receitas<b>R$ <span data-preco="basico">17,90</span></b></div>
+  <a href="#planos" class="btn ir-ancora">QUERO AGORA</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada"><button type="button" id="lb-fechar">Fechar ✕</button><img id="lb-img" alt=""></div>
+
+<script>
+  // ============ vídeos: tocam só quando aparecem na tela ============
+  (function () {
+    var vids = document.querySelectorAll('.passo video');
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); });
+    }, { threshold: .35 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  // ============ carrossel das páginas ============
+  (function () {
+    var t = document.getElementById('trilho'), dots = document.getElementById('c-dots');
+    if (!t) return;
+    var itens = [].slice.call(t.children);
+    itens.forEach(function () { dots.appendChild(document.createElement('i')); });
+    function atual() { var c = t.scrollLeft + t.clientWidth / 2, m = 0, d = 1e9; itens.forEach(function (el, i) { var x = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (x < d) { d = x; m = i; } }); return m; }
+    function marca() { var a = atual(); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === a); }); }
+    function vai(i) { i = (i + itens.length) % itens.length; var el = itens[i]; t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' }); }
+    t.addEventListener('scroll', function () { clearTimeout(t._s); t._s = setTimeout(marca, 60); });
+    document.getElementById('c-ant').onclick = function () { vai(atual() - 1); };
+    document.getElementById('c-prox').onclick = function () { vai(atual() + 1); };
+    marca();
+    // zoom
+    var lb = document.getElementById('lb'), img = document.getElementById('lb-img');
+    itens.forEach(function (b) { b.addEventListener('click', function () { img.src = b.getAttribute('data-zoom'); lb.classList.add('on'); }); });
+    function fechar() { lb.classList.remove('on'); img.src = ''; }
+    document.getElementById('lb-fechar').onclick = fechar; lb.addEventListener('click', function (e) { if (e.target === lb) fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  })();
+
+  // ============ barra fixa (depois do hero, some nos planos) ============
+  (function () {
+    var barra = document.getElementById('barra-fixa'), hero = document.querySelector('.hero'), planos = document.getElementById('planos');
+    if (!barra || !('IntersectionObserver' in window)) return;
+    var passou = false, nos = false;
+    function at() { barra.classList.toggle('on', passou && !nos); }
+    new IntersectionObserver(function (e) { passou = !e[0].isIntersecting; at(); }).observe(hero);
+    new IntersectionObserver(function (e) { nos = e[0].isIntersecting; at(); }, { threshold: .12 }).observe(planos);
+  })();
+
+  // ============ entrada suave ============
+  (function () {
+    var els = document.querySelectorAll('.surge');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('vis'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { threshold: .12, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
