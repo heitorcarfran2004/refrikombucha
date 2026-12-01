@@ -7,7 +7,7 @@
 
 ## O que trocar (topo do index.html)
 - `window.CHECKOUT.basico` (R$ 17,90) = https://pay.wiapy.com/iUpYvucaxg · `window.CHECKOUT.completo` (R$ 27,90) = https://pay.wiapy.com/hzwNR1VkoD (30/11).
-- `window.PIXEL_META_ID`, `window.UTMIFY_ID`: ainda `TROCAR` (na index **e** na promo.html).
+- `window.PIXEL_META_ID` = 1541590387499719 ("Refrigerantes Kombucha", 01/12). `window.UTMIFY_ID`: ainda `TROCAR` (na index **e** na promo.html).
 - `window.LINK_SAIDA` = `/promo.html` (back redirect). A `promo.html` vende o Básico por R$ 9,90: `window.CHECKOUT_SAIDA` = https://pay.wiapy.com/3I4wZNa37.
 
 ## No ar (30/11/2026)
