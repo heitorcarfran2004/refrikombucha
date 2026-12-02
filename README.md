@@ -6,7 +6,7 @@
 - **Visual "refri gelado":** a paleta é a da capa do guia (água-turquesa, turquesa, laranja, amarelo e roxo de uva). Usa ondas de líquido entre as seções e bolhas subindo. As fontes ficam em `fonts/`: Lilita One nos títulos, Nunito no texto e Caveat nas frases do público.
 
 ## O que trocar (topo do index.html)
-- `window.CHECKOUT.basico` (R$ 17,90) = https://pay.wiapy.com/iUpYvucaxg · `window.CHECKOUT.completo` (R$ 27,90) = https://pay.wiapy.com/hzwNR1VkoD (30/11).
+- `window.CHECKOUT.basico` (R$ 17,90) = https://pay.wiapy.com/iUpYvucaxg · `window.CHECKOUT.completo` (R$ 27,90) = https://pay.wiapy.com/mzv3R7iLzm (30/11).
 - `window.PIXEL_META_ID` e `window.UTMIFY_ID`: ainda `TROCAR` (index **e** promo.html). 01/12: o Heitor vai usar o rastreamento avançado da CashFlow (código a chegar); NÃO pôr o pixel 1541590387499719 direto, para não duplicar eventos.
 - `window.LINK_SAIDA` = `/promo.html` (back redirect). A `promo.html` vende o Básico por R$ 9,90: `window.CHECKOUT_SAIDA` = https://pay.wiapy.com/3I4wZNa37.
 
