@@ -170,8 +170,13 @@ h3{font-size:22px;margin-bottom:4px}
 .selos{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--cinza)}
 
 /* ============ FAIXA ============ */
-.faixa{background:var(--mar);color:#fff;text-align:center;font-size:13.5px;font-weight:800;padding:9px 12px;letter-spacing:.02em}
-.faixa b{color:var(--amarelo)}
+.faixa{background:var(--mar);color:#fff;text-align:center}
+.faixa .fx{max-width:64rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px}
+.faixa .fx-t{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.18em;font-size:13px;font-weight:800}
+.faixa .fx-i{display:flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.15)}
+.faixa .fx-i svg{width:12px;height:12px}
+.faixa .fx-p{font-size:11px;font-weight:400;letter-spacing:normal;margin:0}
+@media (min-width:640px){.faixa .fx-p{font-size:12px}}
 
 /* ============ HERO ============ */
 .hero{background:radial-gradient(90% 60% at 80% 10%,#fff 0%,transparent 60%),linear-gradient(180deg,#BFF0EA 0%,var(--agua) 100%);padding:28px 0 26px;overflow:hidden}
@@ -351,7 +356,8 @@ footer b{color:#fff}
 </head>
 <body>
 
-<div class="faixa">🧊 Guia em PDF · acesso na hora · a partir de <b>R$ <span data-preco="basico">17,90</span></b></div>
+<div class="faixa"><div class="fx"><div class="fx-t"><span class="fx-i"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><span>Oportunidade Única:</span></div><p class="fx-p">Promoção válida somente até hoje, <span id="fx-data">2 de dezembro</span></p></div></div>
+<script>(function(){var m=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],d=new Date();document.getElementById("fx-data").textContent=d.getDate()+" de "+m[d.getMonth()];})();</script>
 
 <main>
 <!-- ============ 1. HERO ============ -->
