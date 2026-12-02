@@ -302,9 +302,9 @@ h3{font-size:22px;margin-bottom:4px}
 .plano li .no{flex:0 0 22px;height:22px;border-radius:50%;background:#E6EEF0;color:#9AB0B6;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
 .plano li.fora{color:#9AB0B6;text-decoration:line-through}
 .plano li.bb .ok{background:var(--uva)}
-.pilha{display:flex;justify-content:center;margin:6px 0 24px;height:104px}
-.pilha img{height:92px;width:auto;border-radius:6px;box-shadow:0 8px 16px rgba(14,42,53,.22);border:3px solid #fff}
-.pilha img+img{margin-left:-16px}
+.pilha{display:flex;justify-content:center;align-items:flex-end;margin:6px 0 24px;height:96px}
+.pilha img{height:clamp(70px,22vw,90px);width:auto;filter:drop-shadow(0 6px 8px rgba(14,42,53,.25))}
+.pilha img+img{margin-left:-14px}
 .pilha img:nth-child(1){transform:rotate(-8deg) translateY(6px);z-index:5;position:relative}.pilha img:nth-child(2){transform:rotate(-2deg);z-index:2}.pilha img:nth-child(3){transform:rotate(4deg) translateY(2px);z-index:3}.pilha img:nth-child(4){transform:rotate(9deg) translateY(8px);z-index:4}
 .aviso-baixo{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px;font-weight:700}
 
@@ -552,7 +552,7 @@ footer b{color:#fff}
       <div class="plano top surge">
         <span class="fita">⭐ Recomendado</span>
         <div class="pilha" aria-hidden="true">
-          <img src="img/paginas/g1.webp" alt=""><img src="img/bonus/m1.webp" alt=""><img src="img/bonus/m2.webp" alt=""><img src="img/bonus/m3.webp" alt="">
+          <img src="img/pilha/capa.webp" alt=""><img src="img/pilha/b1.webp" alt=""><img src="img/pilha/b2.webp" alt=""><img src="img/pilha/b3.webp" alt="">
         </div>
         <div class="nome">Completo</div>
         <p class="desc">As receitas + os 3 bônus.</p>
