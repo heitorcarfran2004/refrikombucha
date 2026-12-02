@@ -250,18 +250,14 @@ h3{font-size:22px;margin-bottom:4px}
 .lista-recebe b{font-weight:900}
 .lista-recebe .tampinha{margin-top:1px}
 /* carrossel das páginas */
-.carrossel{position:relative}
-.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none}
-.trilho::-webkit-scrollbar{display:none}
-.pagina{flex:0 0 78%;max-width:330px;scroll-snap-align:center;cursor:zoom-in;border:0;background:none;padding:0}
-.pagina img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 14px 28px rgba(14,42,53,.2);border:5px solid #fff}
-.c-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:4px}
-.c-nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--agua-2);background:#fff;color:var(--mar);font:400 22px var(--tit);cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.06)}
-.c-dots{display:flex;gap:6px}
-.c-dots i{width:8px;height:8px;border-radius:99px;background:#B6DDD7;transition:all .25s}
-.c-dots i.on{width:22px;background:var(--turq)}
-.amostra{text-align:center;font-size:13px;color:var(--cinza);margin-top:8px}
-.selo-pag{position:absolute;left:-6px;top:-14px;z-index:3;background:var(--uva);color:#fff;font:400 15px var(--tit);padding:7px 13px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(123,44,191,.3)}
+.carrossel{position:relative;min-width:0}
+.selo-wrap{text-align:center;margin:4px 0 20px}
+.selo-pag{display:inline-block;background:var(--uva);color:#fff;font:400 16px var(--tit);padding:8px 16px;border-radius:12px;box-shadow:0 6px 14px rgba(123,44,191,.3)}
+.trilho{overflow:hidden;padding:6px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.esteira{display:flex;gap:14px;width:max-content;animation:esteira 40s linear infinite}
+.pagina{flex:0 0 auto;width:min(64vw,250px)}
+.pagina img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 24px rgba(14,42,53,.18);border:4px solid #fff}
+@keyframes esteira{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 /* ============ BÔNUS ============ */
 .bonus{background:#fff}
@@ -329,7 +325,7 @@ h3{font-size:22px;margin-bottom:4px}
 .final h2{color:#fff;position:relative;z-index:2}
 .final .wrap{position:relative;z-index:2}
 .final .mini-mock{max-width:320px;margin:6px auto 20px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-footer{background:var(--mar);color:#9FBAC2;font-size:12.5px;text-align:center;padding:26px 18px 100px;display:grid;gap:6px}
+footer{background:var(--mar);color:#9FBAC2;font-size:12.5px;text-align:center;padding:26px 18px 30px;display:grid;gap:6px}
 footer b{color:#fff}
 
 /* barra fixa */
@@ -483,17 +479,27 @@ footer b{color:#fff}
         <li><span class="tampinha">✓</span><span><b>PDF</b> pra abrir no celular ou imprimir e prender na geladeira</span></li>
       </ul>
       <div class="carrossel surge">
-        <span class="selo-pag">Veja por dentro</span>
-        <div class="trilho" id="trilho">
-          <button class="pagina" type="button" data-zoom="img/paginas/p1.webp"><img src="img/paginas/p1.webp" width="896" height="1200" alt="Página da receita Coca-Cola caseira" loading="lazy"></button>
-          <button class="pagina" type="button" data-zoom="img/paginas/p2.webp"><img src="img/paginas/p2.webp" width="896" height="1200" alt="Página da receita Fanta laranja caseira" loading="lazy"></button>
-          <button class="pagina" type="button" data-zoom="img/paginas/p3.webp"><img src="img/paginas/p3.webp" width="896" height="1200" alt="Página da receita Sprite de limão caseira" loading="lazy"></button>
-          <button class="pagina" type="button" data-zoom="img/paginas/p4.webp"><img src="img/paginas/p4.webp" width="896" height="1200" alt="Página da receita Guaraná caseiro" loading="lazy"></button>
-          <button class="pagina" type="button" data-zoom="img/paginas/p5.webp"><img src="img/paginas/p5.webp" width="896" height="1200" alt="Página da receita Abacaxi com hortelã" loading="lazy"></button>
-          <button class="pagina" type="button" data-zoom="img/paginas/p6.webp"><img src="img/paginas/p6.webp" width="896" height="1200" alt="Página da receita Fanta uva caseira" loading="lazy"></button>
+        <div class="selo-wrap"><span class="selo-pag">Veja por dentro</span></div>
+        <div class="trilho">
+          <div class="esteira">
+            <div class="pagina"><img src="img/paginas/g1.webp" width="600" height="848" alt="Capa do guia" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g2.webp" width="600" height="848" alt="Página da receita Refri de Limão" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g3.webp" width="600" height="848" alt="Página da receita Refri de Laranja" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g4.webp" width="600" height="848" alt="Página da base de kombucha" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g5.webp" width="600" height="848" alt="Página da receita Refri de Uva" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g6.webp" width="600" height="848" alt="Página da receita Refri de Abacaxi" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g7.webp" width="600" height="848" alt="Página da receita Refri de Morango" loading="lazy"></div>
+            <div class="pagina"><img src="img/paginas/g8.webp" width="600" height="848" alt="Página da segunda fermentação" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g1.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g2.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g3.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g4.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g5.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g6.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g7.webp" width="600" height="848" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/paginas/g8.webp" width="600" height="848" alt="" loading="lazy"></div>
+          </div>
         </div>
-        <div class="c-nav"><button type="button" id="c-ant" aria-label="Página anterior">‹</button><div class="c-dots" id="c-dots"></div><button type="button" id="c-prox" aria-label="Próxima página">›</button></div>
-        <p class="amostra">Páginas do guia e do bônus Clones · toque para ampliar</p>
       </div>
     </div>
   </div>
@@ -524,10 +530,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-<!-- ============ 7. ACESSO IMEDIATO ============ -->
-<div class="acesso">
-  <div class="wrap linha"><span>⚡ Acesso imediato</span><span>📩 Chega no seu e-mail</span><span>📱 Abre no celular</span></div>
-</div>
 
 <!-- ============ 8. PLANOS ============ -->
 <section class="planos" id="planos">
@@ -618,7 +620,6 @@ footer b{color:#fff}
   </div>
   <div class="wrap estreito">
     <h2>Seu próximo refri<br>sai da sua cozinha</h2>
-    <img class="mini-mock" src="img/capa.webp" width="896" height="1200" alt="Capa do guia +100 Receitas de Refrigerante Natural de Kombucha" loading="lazy">
     <a href="#planos" class="btn ir-ancora" style="max-width:440px;margin:0 auto">QUERO AS +100 RECEITAS<small>a partir de R$ <span data-preco="basico">17,90</span></small></a>
   </div>
 </section>
@@ -633,12 +634,7 @@ footer b{color:#fff}
   <div>© 2026. Todos os direitos reservados.</div>
 </footer>
 
-<div class="barra-fixa" id="barra-fixa">
-  <div class="pf">+100 receitas<b>R$ <span data-preco="basico">17,90</span></b></div>
-  <a href="#planos" class="btn ir-ancora">QUERO AGORA</a>
-</div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada"><button type="button" id="lb-fechar">Fechar ✕</button><img id="lb-img" alt=""></div>
 
 <script>
   // ============ vídeos: tocam só quando aparecem na tela ============
@@ -651,36 +647,7 @@ footer b{color:#fff}
     vids.forEach(function (v) { io.observe(v); });
   })();
 
-  // ============ carrossel das páginas ============
-  (function () {
-    var t = document.getElementById('trilho'), dots = document.getElementById('c-dots');
-    if (!t) return;
-    var itens = [].slice.call(t.children);
-    itens.forEach(function () { dots.appendChild(document.createElement('i')); });
-    function atual() { var c = t.scrollLeft + t.clientWidth / 2, m = 0, d = 1e9; itens.forEach(function (el, i) { var x = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (x < d) { d = x; m = i; } }); return m; }
-    function marca() { var a = atual(); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === a); }); }
-    function vai(i) { i = (i + itens.length) % itens.length; var el = itens[i]; t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' }); }
-    t.addEventListener('scroll', function () { clearTimeout(t._s); t._s = setTimeout(marca, 60); });
-    document.getElementById('c-ant').onclick = function () { vai(atual() - 1); };
-    document.getElementById('c-prox').onclick = function () { vai(atual() + 1); };
-    marca();
-    // zoom
-    var lb = document.getElementById('lb'), img = document.getElementById('lb-img');
-    itens.forEach(function (b) { b.addEventListener('click', function () { img.src = b.getAttribute('data-zoom'); lb.classList.add('on'); }); });
-    function fechar() { lb.classList.remove('on'); img.src = ''; }
-    document.getElementById('lb-fechar').onclick = fechar; lb.addEventListener('click', function (e) { if (e.target === lb) fechar(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
-  })();
 
-  // ============ barra fixa (depois do hero, some nos planos) ============
-  (function () {
-    var barra = document.getElementById('barra-fixa'), hero = document.querySelector('.hero'), planos = document.getElementById('planos');
-    if (!barra || !('IntersectionObserver' in window)) return;
-    var passou = false, nos = false;
-    function at() { barra.classList.toggle('on', passou && !nos); }
-    new IntersectionObserver(function (e) { passou = !e[0].isIntersecting; at(); }).observe(hero);
-    new IntersectionObserver(function (e) { nos = e[0].isIntersecting; at(); }, { threshold: .12 }).observe(planos);
-  })();
 
   // ============ entrada suave ============
   (function () {
